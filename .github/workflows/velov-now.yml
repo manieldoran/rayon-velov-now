@@ -25,3 +25,8 @@ jobs:
 
       - name: Count the empty stations
         run: python velov_now.py
+
+      - name: Write the summary of the run
+        run: |
+          echo "### Vélo'v right now" >> "$GITHUB_STEP_SUMMARY"
+          python velov_now.py >> "$GITHUB_STEP_SUMMARY"
